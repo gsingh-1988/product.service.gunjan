@@ -7,7 +7,12 @@ import com.gunjan.spring.initializer.product.services.model.Product;
 import com.gunjan.spring.initializer.product.services.repositories.CategoryRepository;
 import com.gunjan.spring.initializer.product.services.repositories.ProductRepository;
 import org.springframework.context.annotation.Primary;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 import java.util.Optional;
 
 @Service("selfProductService")
@@ -91,5 +96,27 @@ public class SelfProductService implements ProductService {
         }
         return productRepository.save(p);
     }*/
+    }
+    public List<Product> getAllProducts(){
+        return productRepository.findAll();
+    }
+
+    @Override
+    public void deleteProduct(Long id) {
+        return;
+    }
+
+    public Page<Product> getProductsByTitle(String title, int pageNumber, int pageSize){
+      /*
+        Page Size = 10
+        Page Number = 7
+        Limit = 10
+        Offset = 61 (10 * 6 + 1)
+       */
+    Sort sort = Sort.by(Sort.Direction.ASC, "price")
+                .and(Sort.by(Sort.Direction.ASC,"title"))
+                .and(Sort.by(Sort.Direction.ASC,"id"));
+        PageRequest pageRequest = PageRequest.of(pageNumber,pageSize,sort);
+        return productRepository.findByTitleContainsIgnoreCase(title, pageRequest);
     }
 }

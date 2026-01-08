@@ -1,5 +1,8 @@
 package com.gunjan.spring.initializer.product.services.dtos;
 
+import com.gunjan.spring.initializer.product.services.model.Category;
+import com.gunjan.spring.initializer.product.services.model.Product;
+
 public class FakeStoreProductDTO {
     private Long id;
     private String title;
@@ -54,5 +57,19 @@ public class FakeStoreProductDTO {
 
     public void setImage(String image) {
         this.image = image;
+    }
+    public Product toProduct(){
+        Product product = new Product();
+        product.setId(this.id);
+        product.setTitle(this.title);
+        product.setDescription(this.description);
+        product.setPrice(this.price);
+        product.setImage(this.image);
+
+        Category category = new Category();
+        category.setName(this.category);
+
+        product.setCategory(category);
+        return product;
     }
 }

@@ -6,9 +6,12 @@ import com.gunjan.spring.initializer.product.services.exceptions.ProductNotFound
 import com.gunjan.spring.initializer.product.services.model.Product;
 import com.gunjan.spring.initializer.product.services.service.ProductService;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class ProductController {
@@ -24,7 +27,7 @@ public class ProductController {
     update product
     delete product
      */
-    @GetMapping("/products/{id}")
+    @GetMapping("/product/{id}")
     ResponseEntity<Product> getSingleProduct(@PathVariable("id") Long id) throws ProductNotFoundException {
         // call the service layer
         Product product = productService.getSingleProduct(id); // @17632
@@ -45,6 +48,23 @@ public class ProductController {
                 productRequestDTO.getCategory(),
                 productRequestDTO.getImage()
         );
+    }
+    @GetMapping("/products")
+    List<Product> getAllProducts(){
+        return productService.getAllProducts(); // @17787
+    }
+    @GetMapping("/products/{title}/{pageNumber}/{pageSize}")
+    public Page<Product> getProductsByTitle(
+            @PathVariable("title") String title,
+            @PathVariable("pageNumber") int pageNumber,
+            @PathVariable("pageSize") int pageSize
+    )
+    {
+        return productService.getProductsByTitle(title, pageNumber, pageSize);
+    }
+    @DeleteMapping("/products/{id}")
+    public void deleteProduct(@PathVariable("id") Long id) throws ProductNotFoundException {
+
     }
 
 }
